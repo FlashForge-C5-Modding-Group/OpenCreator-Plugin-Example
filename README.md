@@ -123,9 +123,11 @@ anyway. If the model can't be told, it only warns.
 
 ## Getting into the catalog
 
-`oc-plugin search` lists the plugin catalog, `catalog.json` in
-[opencreator-fs](https://github.com/FlashForge-C5-Modding-Group/opencreator-fs) under
-`fs/usr/data/opencreator/plugin-manager/`. Open a pull request adding your plugin there:
+`oc-plugin search` lists the plugin catalog in
+[plugin-catalog](https://github.com/FlashForge-C5-Modding-Group/plugin-catalog). It has a folder for each
+plugin inside `official/` or `unofficial/`, with an `opencreator-plugin.json` manifest in it. Open a pull
+request adding `unofficial/<id>/opencreator-plugin.json` (only the OpenCreator team lists plugins under
+`official/`):
 
 ```json
 {
@@ -140,7 +142,8 @@ anyway. If the model can't be told, it only warns.
 }
 ```
 
-The `id` must match your manifest's. `official` is only set for plugins the OpenCreator team makes or checks.
+The folder name and `id` must match your plugin manifest's `id`. Set `official` to `false` in the `unofficial/`
+folder; `oc-plugin` checks it matches the folder.
 
 Module names must be unique: a module named like one of Kalico's own (or another plugin's) is refused.
 Prefix yours (this one uses `oc_hello`).
