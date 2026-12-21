@@ -133,7 +133,6 @@ request adding `unofficial/<id>/opencreator-plugin.json` (only the OpenCreator t
 {
   "id": "hello",
   "name": "Hello OpenCreator",
-  "official": false,
   "author": "You",
   "description": "One line on what it does.",
   "url": "https://github.com/you/your-plugin.git",
@@ -142,8 +141,8 @@ request adding `unofficial/<id>/opencreator-plugin.json` (only the OpenCreator t
 }
 ```
 
-The folder name and `id` must match your plugin manifest's `id`. Set `official` to `false` in the `unofficial/`
-folder; `oc-plugin` checks it matches the folder.
+The folder name and `id` must match your plugin manifest's `id`. The folder decides whether a plugin is
+official or unofficial; manifests do not set `official`.
 
 Module names must be unique: a module named like one of Kalico's own (or another plugin's) is refused.
 Prefix yours (this one uses `oc_hello`).
