@@ -51,6 +51,10 @@ class HelloTest(unittest.TestCase):
         m = json.loads((ROOT / "opencreator-plugin.json").read_text())
         for rel in m["klippy_extras"] + m["moonraker_components"] + [m["klipper_config"], m["moonraker_config"]]:
             self.assertTrue((ROOT / rel).is_file(), rel)
+        screen = ROOT / m["happyscreen"]
+        about = json.loads((screen / "plugin.json").read_text())
+        self.assertTrue((screen / about.get("main", "main.lua")).is_file())
+        self.assertEqual(about["version"], m["version"])
 
 
 if __name__ == "__main__":

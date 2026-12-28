@@ -1,0 +1,6 @@
+{
+  "name": "Hello OpenCreator",
+  "version": "1.1.0",
+  "api": 1,
+  "description": "Example plugin: a tile and a page that use its Klipper and Moonraker parts"
+}

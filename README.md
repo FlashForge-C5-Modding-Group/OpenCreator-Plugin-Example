@@ -7,6 +7,9 @@ A small, working OpenCreator plugin to copy when you make your own. It adds:
   `greeting` and `count`.
 - **`OC_HELLO_TOOL`**: a macro from the plugin's config (`config/hello.cfg`).
 - **`GET /server/oc_hello`**: a Moonraker endpoint (`moonraker/oc_hello.py`), configured in `moonraker/hello.conf`.
+- **A tile and a page on the touchscreen**: a [HappyPlugin](https://opencreatorcfw.github.io/happyscreen/plugins/) in
+  Lua (`happyscreen/main.lua`). The tile shows how often it said hello, and the page runs `OC_HELLO` and asks the
+  Moonraker endpoint.
 
 ## Install
 
@@ -19,6 +22,10 @@ oc-plugin install https://github.com/FlashForge-C5-Modding-Group/OpenCreator-Plu
 Klipper and Moonraker restart by themselves, unless the printer is printing. Then try `OC_HELLO` in the
 console, or open `http://<printer>/server/oc_hello`.
 
+The touchscreen part needs HappyScreen 0.8.0 or newer and an up to date OpenCreator. It shows up within a few seconds:
+open it in **Settings**, **HappyPlugins**, or hold a widget on the home screen to add its tile. Without HappyScreen
+the rest works the same.
+
 Updates show up in Fluidd/Mainsail's update manager as **oc-plugin-hello**, or run `oc-plugin update hello`.
 `oc-plugin remove hello` removes it again.
 
@@ -30,6 +37,8 @@ klippy/oc_hello.py        Klippy module, loaded as [oc_hello]
 config/hello.cfg          Klipper config, included while the plugin is enabled
 moonraker/oc_hello.py     Moonraker component, loaded as [oc_hello]
 moonraker/hello.conf      Moonraker config for it
+happyscreen/plugin.json   the touchscreen part's name and version
+happyscreen/main.lua      its tile and page
 ```
 
 Only the manifest is required. The folder names are up to you; the manifest says where things are.
@@ -40,12 +49,13 @@ Only the manifest is required. The folder names are up to you; the manifest says
 {
   "id": "hello",
   "name": "Hello OpenCreator",
-  "version": "1.0.0",
-  "description": "Example plugin: a Klippy module, a macro and a Moonraker endpoint.",
+  "version": "1.1.0",
+  "description": "Example plugin: a Klippy module, a macro, a Moonraker endpoint and a touchscreen page.",
   "klippy_extras": ["klippy/oc_hello.py"],
   "klipper_config": "config/hello.cfg",
   "moonraker_components": ["moonraker/oc_hello.py"],
-  "moonraker_config": "moonraker/hello.conf"
+  "moonraker_config": "moonraker/hello.conf",
+  "happyscreen": "happyscreen"
 }
 ```
 
@@ -58,10 +68,26 @@ Only the manifest is required. The folder names are up to you; the manifest says
 | `klipper_config` | no | One Klipper config file, included after the rest of `printer.cfg`. |
 | `moonraker_components` | no | Moonraker components (`.py` files), loaded by the `[section]` of the same name. |
 | `moonraker_config` | no | Moonraker config: your components' sections. |
+| `happyscreen` | no | A folder with a HappyPlugin for the touchscreen: see **Touchscreen** below. |
 | `restart` | no | Extra services to restart after install/update (`klipper`, `moonraker`). The ones your files need are restarted anyway. |
 | `startup` | no | Programs started at boot and kept running: see **Startup items** below. |
 | `scripts` | no | `install`, `update` and `uninstall` scripts: see **Install scripts** below. |
 | `requires` | no | The printers and installs the plugin is made for: see **Compatibility** below. |
+
+## Touchscreen
+
+`happyscreen` names a folder with a `plugin.json` and a `main.lua`. That's a plugin of
+[HappyScreen](https://opencreatorcfw.github.io/happyscreen/plugins/), which adds tiles, pages, games and apps to the
+touchscreen, in Lua, Python or native code. `happyscreen/main.lua` here is short and has one of most things:
+
+- **`bind`** shows a value of a Klipper object. Your module's `get_status()` is one, so that's how it gets its values
+  to the screen.
+- **`printer.gcode`** runs your commands, and **`printer.call`** any Moonraker method. An endpoint `/server/oc_hello`
+  is called `server.oc_hello` there.
+- **`printer.watch`** runs code when a value changes, and **`storage`** keeps things over a restart.
+
+Errors are under the bell on the touchscreen. The folder can also go into HappyScreen's `plugins/` folder by itself:
+that's how you use one on a printer without OpenCreator.
 
 ## Startup items
 

@@ -1,12 +1,13 @@
 {
   "id": "hello",
   "name": "Hello OpenCreator",
-  "version": "1.0.0",
-  "description": "Example plugin: a Klippy module, a macro and a Moonraker endpoint.",
+  "version": "1.1.0",
+  "description": "Example plugin: a Klippy module, a macro, a Moonraker endpoint and a touchscreen page.",
   "author": "OpenCreator",
   "homepage": "https://github.com/FlashForge-C5-Modding-Group/OpenCreator-Plugin-Example",
   "klippy_extras": ["klippy/oc_hello.py"],
   "klipper_config": "config/hello.cfg",
   "moonraker_components": ["moonraker/oc_hello.py"],
-  "moonraker_config": "moonraker/hello.conf"
+  "moonraker_config": "moonraker/hello.conf",
+  "happyscreen": "happyscreen"
 }
